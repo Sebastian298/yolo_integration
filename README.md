@@ -1,70 +1,63 @@
 # YOLO Real-Time Object Detection System
 
-Sistema de deteccion de objetos en video en tiempo real usando la camara web, YOLO (Ultralytics) y Flask.
+Real-time object detection system using a webcam, YOLO (Ultralytics), and Flask.
 
-## Requisitos
+## Requirements
 
 - Python 3.10+
 - Webcam
-- Entorno virtual (recomendado)
+- Virtual environment (recommended)
 
-## Instalacion
+## Installation
 
 ```bash
-# Crear y activar entorno virtual (Windows)
+# Create and activate virtual environment (Windows)
 python -m venv .venv
 .venv\Scripts\activate
 
-# Instalar dependencias
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-## Uso
+## Usage
 
 ```bash
 python app.py
 ```
 
-Abrir el navegador en `http://localhost:5000`. La webcam se activa automaticamente y muestra detecciones en vivo con metricas en tiempo real.
+Open your browser at `http://localhost:5000`. The webcam starts automatically and displays live detections with real-time metrics.
 
-## Caracteristicas
+## Features
 
-- **Deteccion en tiempo real**: YOLOv8n para inferencia rapida
-- **Interfaz web**: Dashboard con video en vivo, metricas y controles
-- **Metricas**: FPS, precision, recall, F1, TP/FP/FN, desglose por clase
-- **Grabacion**: Guarda video con detecciones en `recordings/`
-- **Reportes**: Exporta JSON y CSV con estadisticas de sesion en `reports/`
+- **Real-time detection**: YOLOv8n for fast inference
+- **Web interface**: Dashboard with live video, metrics, and controls
+- **Metrics**: FPS, precision, recall, F1, TP/FP/FN, per-class breakdown
+- **Recording**: Saves video with detections to `recordings/`
+- **Reports**: Exports JSON and CSV with session statistics to `reports/`
 
-## Estructura del Proyecto
+## Project Structure
 
 ```
 yolo_integration/
-├── app.py              # Punto de entrada Flask
+├── app.py              # Flask entry point
 ├── requirements.txt
 ├── src/
-│   ├── detector.py     # Wrapper YOLO
-│   ├── video_stream.py # Captura y streaming MJPEG
+│   ├── detector.py     # YOLO wrapper
+│   ├── video_stream.py # Webcam capture and MJPEG streaming
 │   ├── metrics.py      # Precision, recall, FP/FN
-│   ├── recorder.py     # Grabacion de video
-│   └── report.py       # Generacion de reportes
-├── static/             # CSS y JavaScript
+│   ├── recorder.py     # Video recording
+│   └── report.py       # Report generation
+├── static/             # CSS and JavaScript
 ├── templates/          # HTML
-├── tests/              # Pruebas unitarias
-└── docs/               # Documentacion
+├── tests/              # Unit tests
+└── docs/               # Documentation
 ```
-
-## Documentacion
-
-- [docs/assignment_map.md](docs/assignment_map.md) - Relacion entre puntos de la asignacion y el codigo
-- [docs/source_code.md](docs/source_code.md) - Codigo fuente integrado por carpetas
-- [docs/feature/yolo_detection_system.md](docs/feature/yolo_detection_system.md) - Arquitectura y flujo de datos
-
 ## Tests
 
 ```bash
 pytest tests/ -v
 ```
 
-## Licencia
+## License
 
-Proyecto academico.
+Academic project.
